@@ -74,7 +74,7 @@ const TrustedBrands = () => {
             {techGiants.map((company, index) => (
               <div
                 key={`${company.name}-${index}`}
-                className="flex items-center gap-3 mx-8 whitespace-nowrap flex-shrink-0 opacity-60 transition-all duration-300"
+                className="flex items-center gap-3 mx-8 whitespace-nowrap flex-shrink-0 opacity-50 transition-all duration-300"
               >
                 <img src={`/brands/${company.logo}`} alt={company.name} className="block dark:hidden max-h-10"/>
                 <img src={`/brands/inverse/${company.logo}`} alt={company.name} className="hidden dark:block max-h-10"/>
