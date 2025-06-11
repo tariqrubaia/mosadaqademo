@@ -1,9 +1,9 @@
 export const siteConfig = {
-	name: "SaaSify",
-	url: "https://saasify.keenthemes.com",
-	ogImage: "https://saasify.keenthemes.com/og.jpg",
+	name: "Metronic SaaS",
+	url: "https://metronic-saas.keenthemes.com",
+	ogImage: "https://metronic-saas.keenthemes.com/og.jpg",
 	description:
-		"SaaSify - SaaS landing page template built with Next.js and Tailwind CSS",
+		"Metronic SaaS - Landing page template built with Next.js and Tailwind CSS",
 	links: {
 		twitter: "https://x.com/keenthemes",
 		github: "https://github.com/keenthemes",

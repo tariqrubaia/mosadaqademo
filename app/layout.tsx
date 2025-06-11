@@ -11,8 +11,8 @@ import '@/styles/globals.css';
 
 export const metadata: Metadata = {
   title: {
-    template: '%s | SaaSify',
-    default: 'SaaSify',
+    template: '%s | Metronic SaaS',
+    default: 'Metronic SaaS',
   },
 };
 
@@ -32,7 +32,7 @@ export default async function RootLayout({
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
-          storageKey="saasify-theme"
+          storageKey="saas-theme"
           enableSystem
           disableTransitionOnChange
           enableColorScheme
