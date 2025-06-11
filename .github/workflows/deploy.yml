@@ -27,7 +27,6 @@ jobs:
 
     - name: Create deployment archive
       run: |
-        # Create a tar archive of the .next directory and other necessary files
         tar -czf deployment.tar.gz .next package.json package-lock.json public next.config.ts
 
     - name: Deploy via SSH
@@ -38,10 +37,7 @@ jobs:
         password: ${{ secrets.SSH_PROD_PSW }}
         port: 22
         script: |
-          # Create target directory if it doesn't exist
           mkdir -p /var/www/keenthemes.com/public/metronic/landing/saas
-
-          # Clean up old deployment files
           rm -rf /var/www/keenthemes.com/public/metronic/landing/saas/.next
           rm -f /var/www/keenthemes.com/public/metronic/landing/saas/deployment.tar.gz
 
@@ -64,17 +60,14 @@ jobs:
         port: 22
         script: |
           cd /var/www/keenthemes.com/public/metronic/landing/saas
-
-          # Extract the deployment archive
           tar -xzf deployment.tar.gz
-
-          # Clean up the archive
           rm deployment.tar.gz
-
-          # Set proper permissions
           chmod -R 755 .next
           chmod -R 755 public
-
+          npm ci --production
+          export PORT=3015
+          pm2 restart "landing-saas" --update-env || pm2 start npm --name "landing-saas" -- start
           echo "Deployment completed successfully!"
           echo "Files deployed to: /var/www/keenthemes.com/public/metronic/landing/saas"
-          ls -la
+          echo "PM2 process 'landing-saas' started/restarted on port 3015"
+          pm2 status
