@@ -34,7 +34,18 @@ jobs:
 
       - name: Create deployment archive
         run: |
-          tar -czf deployment.tar.gz .next public package.json package-lock.json next.config.js .env
+          # Create archive with only existing files
+          tar -czf deployment.tar.gz .next public package.json package-lock.json $(test -f next.config.js && echo next.config.js) $(test -f next.config.ts && echo next.config.ts) $(test -f .env && echo .env) $(test -f .env.local && echo .env.local) 2>/dev/null || tar -czf deployment.tar.gz .next public package.json package-lock.json
+
+      - name: Create target directory
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.SSH_PROD_HOST }}
+          username: ${{ secrets.SSH_PROD_USER }}
+          password: ${{ secrets.SSH_PROD_PSW }}
+          port: 22
+          script: |
+            mkdir -p /var/www/${{ env.FOLDER_NAME }}/${{ env.APP_NAME }}
 
       - name: Upload archive via SCP
         uses: appleboy/scp-action@master
@@ -68,8 +79,6 @@ jobs:
           port: 22
           script: |
             cd /var/www/${{ env.FOLDER_NAME }}/${{ env.APP_NAME }}
-            git reset --hard && git pull
-            /usr/local/bin/npm ci -f || npm i -f
             export PORT=${{ env.DEPLOY_PORT }}
             pm2 restart "${{ env.APP_NAME }}" --update-env || pm2 start npm --name "${{ env.APP_NAME }}" -- start
 
