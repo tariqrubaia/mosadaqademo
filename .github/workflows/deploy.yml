@@ -7,7 +7,7 @@ on:
 
 env:
   NODE_VERSION: 20.x
-  DEPLOY_PORT: 3015
+  DEPLOY_PORT: 3016
   APP_NAME: metronic-saas
   APP_URL: https://metronic-saas.keenthemes.com/
   FOLDER_NAME: metronic
