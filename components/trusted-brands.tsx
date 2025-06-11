@@ -6,43 +6,43 @@ const TrustedBrands = () => {
   const techGiants = [
     { 
       name: 'Google', 
-      logo: '/brands/google.svg'
+      logo: 'google.svg'
     },
     { 
       name: 'Apple', 
-      logo: '/brands/apple.svg'
+      logo: 'apple.svg'
     },
     { 
       name: 'SpaceX',
-      logo: '/brands/spacex.svg'
+      logo: 'spacex.svg'
     },
     { 
       name: 'OpenAI',
-      logo: '/brands/openai.svg'
+      logo: 'openai.svg'
     },
     { 
       name: 'Microsoft',
-      logo: '/brands/microsoft.svg'
+      logo: 'microsoft.svg'
     },  
     { 
       name: 'Amazon',
-      logo: '/brands/amazon.svg'
+      logo: 'amazon.svg'
     },
     { 
       name: 'Youtube',
-      logo: '/brands/youtube.svg'
+      logo: 'youtube.svg'
     },
     { 
       name: 'Tesla',
-      logo: '/brands/tesla.svg'
+      logo: 'tesla.svg'
     },
     { 
       name: 'Spotify',
-      logo: '/brands/spotify.svg'
+      logo: 'spotify.svg'
     },
     { 
       name: 'Uber',
-      logo: '/brands/uber.svg'
+      logo: 'uber.svg'
     }
   ];
 
@@ -74,9 +74,10 @@ const TrustedBrands = () => {
             {techGiants.map((company, index) => (
               <div
                 key={`${company.name}-${index}`}
-                className="flex items-center gap-3 mx-8 whitespace-nowrap flex-shrink-0 opacity-60 dark:opacity-100 transition-all duration-300"
+                className="flex items-center gap-3 mx-8 whitespace-nowrap flex-shrink-0 opacity-60 transition-all duration-300"
               >
-                <img src={company.logo} alt={company.name} className="max-h-10 dark:grayscale-1"/>
+                <img src={`/brands/${company.logo}`} alt={company.name} className="block dark:hidden max-h-10"/>
+                <img src={`/brands/inverse/${company.logo}`} alt={company.name} className="hidden dark:block max-h-10"/>
               </div>
             ))}
           </Marquee>
