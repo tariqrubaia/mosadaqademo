@@ -108,7 +108,7 @@ const HowItWorks = () => {
           viewport={{ once: true }}
           className="flex flex-col gap-12 max-w-6xl mx-auto">
           {/* Left Side - Step Navigation */}
-          <div className="flex gap-8 items-center justify-between">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-8">
             {steps.map((step, index) => (
               <div
                 key={step.id}

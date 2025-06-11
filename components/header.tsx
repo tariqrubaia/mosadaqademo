@@ -89,8 +89,8 @@ const Header = () => {
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       className={cn(
-        'fixed top-0 left-0 right-0 z-40 transition-all duration-300 border-b border-transparent', 
-        isScrolled ? 'bg-background/60 backdrop-blur-sm shadow-xs border-border' : 'bg-transparent'
+        'fixed top-0 left-0 right-0 z-40 transition-all duration-300', 
+        isScrolled ? 'bg-background/60 backdrop-blur-sm shadow-xs' : 'bg-transparent'
       )}
     >
       <div className={cn("container mx-auto px-6 py-4 flex items-center justify-between")}  >
