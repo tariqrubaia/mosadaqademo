@@ -4,7 +4,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { CustomBadge } from '@/components/custom/badge';
 import { CustomTitle } from '@/components/custom/title';
 import { CustomSubtitle } from '@/components/custom/subtitle';
-import { Zap, Shield, BarChart3, Users, ArrowRight } from 'lucide-react';
+import { Zap, Shield, BarChart3, Users } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const Features = () => {
@@ -12,12 +12,12 @@ const Features = () => {
     {
       id: 'task-automation',
       icon: Zap,
-      title: 'Task Automation',
-      description: 'Automate repetitive tasks and save time with our intelligent automation system that learns from your workflow patterns.',
-      stats: '4x faster',
+      title: 'Lightning Workflows',
+      description: 'Supercharge your daily operations with automation that not only saves time, but intelligently adapts to your evolving business routines..',
+      stats: '10x faster',
       metric: 'Speed Increase',
       colors: {
-        bg: 'bg-blue-100 dark:bg-blue-900/20',
+        bg: 'bg-blue-100/40 dark:bg-blue-950/40',
         icon: 'text-blue-600',
         hover: 'hover:border-blue-500',
         shadow: 'group-hover:shadow-blue-500/30',
@@ -28,12 +28,12 @@ const Features = () => {
     {
       id: 'workflow-optimization',
       icon: Shield,
-      title: 'Workflow Optimization',
-      description: 'Optimize your processes with AI-driven insights and secure data handling, ensuring your information remains confidential.',
+      title: 'Adaptive Safeguards',
+      description: 'Protect your data and streamline processes with real-time AI security, adapting instantly to threats and keeping your operations resilient and confidential.',
       stats: '99.9%',
       metric: 'Uptime',
       colors: {
-        bg: 'bg-red-100 dark:bg-red-900/20',
+        bg: 'bg-red-100/40 dark:bg-red-950/40',
         icon: 'text-red-600',
         hover: 'hover:border-red-500',
         shadow: 'group-hover:shadow-red-500/30',
@@ -44,12 +44,12 @@ const Features = () => {
     {
       id: 'intelligent-scheduling',
       icon: Users,
-      title: 'Intelligent Scheduling',
-      description: 'AI-powered scheduling for maximum efficiency with seamless integration into your existing workflows and systems.',
+      title: 'Smart Team Sync',
+      description: 'Let AI handle the chaos of calendars and meetings—Smart Team Sync coordinates, schedules, and adapts to your team’s needs, so you can focus on what matters most.',
       stats: '10k+',
       metric: 'Active Users',
       colors: {
-        bg: 'bg-emerald-100 dark:bg-emerald-900/20',
+        bg: 'bg-emerald-100/40 dark:bg-emerald-950/40',
         icon: 'text-emerald-600',
         hover: 'hover:border-emerald-500',
         shadow: 'group-hover:shadow-emerald-500/30',
@@ -60,12 +60,12 @@ const Features = () => {
     {
       id: 'ai-analytics',
       icon: BarChart3,
-      title: 'AI-Powered Analytics',
-      description: 'Get deep insights with customizable AI analytics solutions tailored to your specific business needs and requirements.',
+      title: 'Predictive Insights',
+      description: 'Reveal hidden trends and forecast outcomes with analytics that learn from your unique data, giving you a competitive edge and actionable clarity.',
       stats: '25%',
       metric: 'Growth Boost',
       colors: {
-        bg: 'bg-amber-100 dark:bg-amber-900/20',
+        bg: 'bg-amber-100/40 dark:bg-amber-950/20',
         icon: 'text-amber-600',
         hover: 'hover:border-amber-500',
         shadow: 'group-hover:shadow-amber-500/30',
@@ -109,17 +109,16 @@ const Features = () => {
               whileHover={{ y: -8 }}
               className="group"
             >
-              <Card className={cn('h-full bg-background border border-border transition-all duration-500 p-8 relative overflow-hidden hover:shadow-lg', feature.colors.hover, feature.colors.shadow)}>
+              <Card className={cn('h-full bg-background border border-border transition-all duration-500 p-8 relative overflow-hidden hover:shadow-lg', feature.colors.hover)}>
                 <CardContent className="p-0">
                   {/* Header */}
                   <div className="flex items-start justify-between mb-8">
                     <div className={cn(
-                      'size-12 rounded-md flex items-center justify-center group-hover:scale-110 transition-all duration-500 shadow-md relative overflow-hidden', 
-                      feature.colors.shadow, 
+                      'size-12 rounded-full flex items-center justify-center group-hover:scale-110 transition-all duration-500 relative overflow-hidden', 
                       feature.colors.bg
                       )}
                     >
-                      <feature.icon className={cn('size-6 relative z-10 drop-shadow-sm', feature.colors.icon)} />
+                      <feature.icon className={cn('size-5 relative z-10', feature.colors.icon)} />
                     </div>
                     
                     <div className="text-right">
@@ -133,15 +132,9 @@ const Features = () => {
                     {feature.title}
                   </h3>
                   
-                  <p className="text-muted-foreground leading-relaxed mb-8 font-medium">
+                  <p className="text-muted-foreground leading-relaxed font-medium">
                     {feature.description}
                   </p>
-
-                  {/* CTA */}
-                  <div className={cn('flex items-center gap-2 text-foreground font-bold group-hover:gap-4 transition-all duration-300', feature.colors.text)}>
-                    <span>Learn more</span>
-                    <ArrowRight className="h-5 w-5" />
-                  </div>
                 </CardContent>
 
                 {/* Hover effect gradient border */}

@@ -4,16 +4,14 @@ import Marquee from "@/components/ui/marquee";
 import { CustomBadge } from '@/components/custom/badge';
 import { CustomTitle } from '@/components/custom/title';
 import { CustomSubtitle } from '@/components/custom/subtitle';
-import { useIsMobile } from '@/hooks/use-mobile';
 import Image from 'next/image';
 
 const Testimonials = () => {
-  const isMobile = useIsMobile();
   const testimonials = [
     {
       name: 'Sarah Chen',
       role: 'CEO, TechStart',
-      content: 'SaaSify transformed our operations. 300% growth in 6 months!',
+      content: 'Metronic transformed our operations. 300% growth in 6 months!',
       avatar: 'https://images.unsplash.com/photo-1649972904349-6e44c42644a7?w=100&h=100&fit=crop&crop=face'
     },
     {
@@ -60,14 +58,20 @@ const Testimonials = () => {
     },
     {
       name: 'Rachel Green',
-      role: 'Marketing Director, GrowthLab',
+      role: 'CTO, InnovateLab',
+      content: 'The analytics dashboard gives us insights we never had before.',
+      avatar: 'https://images.unsplash.com/photo-1544725176-7c40e5a71c5e?w=100&h=100&fit=crop&crop=face'
+    },
+    {
+      name: 'John Doe',
+      role: 'CEO, TechStart',
       content: 'The analytics dashboard gives us insights we never had before.',
       avatar: 'https://images.unsplash.com/photo-1544725176-7c40e5a71c5e?w=100&h=100&fit=crop&crop=face'
     }
   ];
 
   const TestimonialCard = ({ testimonial }: { testimonial: typeof testimonials[0] }) => (
-    <div className="flex-shrink-0 w-[350px] bg-gradient-to-br from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 rounded-xl p-6 border border-border/50 shadow-sm mx-4 my-2">
+    <div className="flex-shrink-0 w-[350px] bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-900/15 dark:to-indigo-900/15 rounded-xl p-6 border border-border/50 shadow-sm mx-1.5">
       <p className="text-muted-foreground mb-4 font-medium">{testimonial.content}</p>
       <div className="flex items-center gap-3">
         <Image 
@@ -85,13 +89,12 @@ const Testimonials = () => {
     </div>
   );
 
-  const firstColumn = testimonials.slice(0, 3);
-  const secondColumn = testimonials.slice(3, 6);
-  const thirdColumn = testimonials.slice(6, 9);
+  const firstColumn = testimonials.slice(0, 5);
+  const secondColumn = testimonials.slice(5, 10);
 
   return (
     <section className="py-24 bg-background overflow-hidden border-b border-border/50">
-      <div className="container mx-auto px-6 mb-16">
+      <div className="container mx-auto px-6 lg:px-12 mb-16">
         {/* Header */}
         <motion.div 
           initial={{ opacity: 0, y: 50 }}
@@ -107,39 +110,32 @@ const Testimonials = () => {
           </CustomTitle>
           
           <CustomSubtitle>
-            Discover why users love SaaSify and join today to experience its 
+            Discover why users love Metronic and join today to experience its 
             transformative power for your business.
           </CustomSubtitle>
         </motion.div>
       </div>
 
-      <div className="container mx-auto px-6">
+      <div className="w-full mx-auto px-6">
         <motion.div 
-          className="relative flex md:h-[900px] w-full flex-col lg:flex-row items-center justify-center overflow-hidden gap-1 lg:gap-3 max-w-6xl mx-auto"
+          className="relative flex w-full flex-col items-center justify-center overflow-hidden gap-1.5 mx-auto"
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
          >
-          <Marquee pauseOnHover vertical={isMobile ? false : true} className="[--duration:20s] flex-1">
+          <Marquee pauseOnHover className="[--duration:40s] grow">
             {firstColumn.map((testimonial, index) => (
               <TestimonialCard key={index} testimonial={testimonial} />
             ))}
           </Marquee>
-          <Marquee reverse pauseOnHover vertical={isMobile ? false : true} className="[--duration:25s] flex-1">
+          <Marquee reverse pauseOnHover className="[--duration:40s] grow">
             {secondColumn.map((testimonial, index) => (
               <TestimonialCard key={index} testimonial={testimonial} />
             ))}
           </Marquee>
-          <Marquee pauseOnHover vertical={isMobile ? false : true} className="[--duration:30s] flex-1">
-            {thirdColumn.map((testimonial, index) => (
-              <TestimonialCard key={index} testimonial={testimonial} />
-            ))}
-          </Marquee>
-          <div className="hidden lg:block pointer-events-none absolute inset-x-0 top-0 h-1/8 bg-gradient-to-b from-background"></div>
-          <div className="hidden lg:block pointer-events-none absolute inset-x-0 bottom-0 h-1/8 bg-gradient-to-t from-background"></div>
-          <div className="lg:hidden pointer-events-none absolute inset-y-0 start-0 w-1/8 bg-gradient-to-r from-background"></div>
-          <div className="lg:hidden pointer-events-none absolute inset-y-0 end-0 w-1/8 bg-gradient-to-l from-background"></div>
+          <div className="pointer-events-none absolute inset-y-0 start-0 w-1/12 bg-gradient-to-r from-background"></div>
+          <div className="pointer-events-none absolute inset-y-0 end-0 w-1/12 bg-gradient-to-l from-background"></div>
         </motion.div>
       </div>
     </section>

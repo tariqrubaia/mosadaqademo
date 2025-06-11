@@ -8,7 +8,6 @@ import { cn } from '@/lib/utils';
 import { useTheme } from 'next-themes';
 import { Sun, Moon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 
 const Header = () => {
   const navItems = ['Home', 'Features', 'Pricing', 'FAQ', 'Contact'];

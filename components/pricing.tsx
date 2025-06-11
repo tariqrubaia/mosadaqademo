@@ -25,6 +25,7 @@ const Pricing = () => {
       features: [
         'Up to 5 team members',
         '10GB storage',
+        'Lightning workflows',
         'Basic analytics',
         'Email support',
         'Core integrations'
@@ -40,6 +41,7 @@ const Pricing = () => {
       features: [
         'Up to 25 team members',
         '100GB storage',
+        'Professional workflows',
         'Advanced analytics',
         'Priority support',
         'All integrations',
@@ -57,6 +59,7 @@ const Pricing = () => {
       features: [
         'Unlimited team members',
         '1TB storage',
+        'Enterprise workflows',
         'Enterprise analytics',
         '24/7 dedicated support',
         'All integrations',
@@ -111,7 +114,7 @@ const Pricing = () => {
                 className="cursor-pointer flex items-center rounded-lg text-sm font-medium px-6 py-2 data-[state=on]:bg-background data-[state=on]:shadow-sm flex items-center gap-2"
               >
                 Yearly
-                <Badge variant="outline" className="leading-0 rounded-sm px-1 py-0.5 text-[11px] bg-purple-100 border-purple-100 text-purple-700 dark:text-purple-200 dark:bg-purple-950/50 dark:border-purple-950/50 font-semibold">
+                <Badge variant="outline" className="leading-0 rounded-sm px-1 py-0.5 text-[11px] bg-indigo-100 border-indigo-100 text-indigo-700 dark:text-indigo-200 dark:bg-indigo-950/50 dark:border-indigo-950/50 font-semibold">
                   -20%
                 </Badge>  
               </ToggleGroupItem>
@@ -130,12 +133,12 @@ const Pricing = () => {
             >
               <Card className={cn(
                 'h-full relative transition-all duration-300 group', 
-                plan.popular ? 'border-purple-500 shadow-2xl scale-105' : 'border-border hover:border-purple-500'
+                plan.popular ? 'border-indigo-500 shadow-2xl scale-105' : 'border-border hover:border-indigo-500'
                 )}
               >
                 {plan.popular && (
                   <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
-                    <Badge className="bg-gradient-to-r from-blue-500 to-purple-600 text-white px-2.5 py-1">
+                    <Badge className="bg-gradient-to-r from-blue-500 to-indigo-600 text-white px-2.5 py-1">
                       <Star className="h-3 w-3 me-0.5" />
                       Most Popular
                     </Badge>
@@ -159,7 +162,7 @@ const Pricing = () => {
                             duration: 0.2,
                             ease: "easeInOut"
                           }}
-                          className="text-5xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent relative"
+                          className="text-5xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent relative"
                         >
                           {isYearly ? plan.yearlyPrice : plan.monthlyPrice}
                         </motion.span>

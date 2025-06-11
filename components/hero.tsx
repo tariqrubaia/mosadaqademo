@@ -3,22 +3,75 @@ import { Button } from '@/components/ui/button';
 import { ArrowRight, Play, Gift } from 'lucide-react';
 import HeroVideoDialog from '@/components/ui/hero-video-dialog';
 import { WordRotate } from '@/components/magicui/word-rotate';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useTheme } from 'next-themes';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { AnimatedTooltip } from "@/components/ui/animated-tooltip";
+import { Star } from '@/components/custom/star';
 
 const Hero = () => {
   const { resolvedTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
   const rotatingWords = ["Web Apps", "Websites",  "Solutions"];
-  const users = [
-    {name: 'John Doe', avatar: 'avatars/300-1.png'},
-    {name: 'Jane Smith', avatar: 'avatars/300-2.png'},
-    {name: 'Mike Johnson', avatar: 'avatars/300-3.png'},
-    {name: 'Emily Davis', avatar: 'avatars/300-4.png'},
-    {name: 'Chris Lee', avatar: 'avatars/300-5.png'}
+
+  const people = [
+    {
+      id: 1,
+      name: "John Doe",
+      designation: "Software Engineer",
+      image:
+        "https://images.unsplash.com/photo-1599566150163-29194dcaad36?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=3387&q=80",
+    },
+    {
+      id: 2,
+      name: "Robert Johnson",
+      designation: "Product Manager",
+      image:
+        "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8YXZhdGFyfGVufDB8fDB8fHww&auto=format&fit=crop&w=800&q=60",
+    },
+    {
+      id: 3,
+      name: "Jane Smith",
+      designation: "Data Scientist",
+      image:
+        "https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8YXZhdGFyfGVufDB8fDB8fHww&auto=format&fit=crop&w=800&q=60",
+    },
+    {
+      id: 4,
+      name: "Emily Davis",
+      designation: "UX Designer",
+      image:
+        "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fGF2YXRhcnxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=800&q=60",
+    },
+    {
+      id: 8,
+      name: "Ana Smith",
+      designation: "Marketing Head",
+      image:
+        "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fGF2YXRhcnxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=800&q=60",
+    },  
+    {
+      id: 5,
+      name: "Tyler Durden",
+      designation: "Soap Developer",
+      image:
+        "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=3540&q=80",
+    },
+    {
+      id: 6,
+      name: "Dora",
+      designation: "The Explorer",
+      image:
+        "https://images.unsplash.com/photo-1544725176-7c40e5a71c5e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=3534&q=80",
+    },
+    {
+      id: 7,
+      name: "Eric Johnson",
+      designation: "Software Engineer",
+      image:
+        "https://images.unsplash.com/photo-1599566150163-29194dcaad36?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=3387&q=80",
+    },
   ];
 
   // Mouse parallax state
@@ -42,7 +95,7 @@ const Hero = () => {
       <div className="hidden lg:block absolute inset-0 pointer-events-none">
         {/* Light Orb 1 */}
         <motion.div
-          className="absolute left-[10%] top-[15%] w-[320px] h-[320px] rounded-full bg-indigo-200 opacity-90 blur-[60px]"
+          className="absolute left-[10%] top-[15%] w-[320px] h-[320px] dark:w-[160px] dark:h-[160px] rounded-full bg-indigo-200 dark:bg-indigo-900 opacity-90 blur-[60px]"
           animate={{
             scale: [1, 1.13, 1],
             opacity: [0.85, 1, 0.85],
@@ -57,7 +110,7 @@ const Hero = () => {
         />
         {/* Core hotspot for orb 1 */}
         <motion.div
-          className="absolute left-[18%] top-[23%] w-[90px] h-[90px] rounded-full bg-indigo-100 opacity-95 blur-[10px]"
+          className="absolute left-[18%] top-[23%] w-[90px] h-[90px] rounded-full bg-indigo-100 dark:bg-indigo-950 opacity-95 blur-[10px]"
           animate={{
             scale: [1, 1.08, 1],
             opacity: [0.92, 1, 0.92],
@@ -72,7 +125,7 @@ const Hero = () => {
         />
         {/* Light Orb 2 */}
         <motion.div
-          className="absolute right-[12%] top-[30%] w-[220px] h-[220px] rounded-full bg-indigo-300 opacity-80 blur-[40px]"
+          className="absolute right-[12%] top-[30%] w-[220px] h-[220px] rounded-full bg-indigo-300 dark:bg-indigo-950 opacity-80 blur-[40px]"
           animate={{
             scale: [1, 1.08, 1],
             opacity: [0.75, 0.95, 0.75],
@@ -87,7 +140,7 @@ const Hero = () => {
         />
         {/* Light Orb 3 */}
         <motion.div
-          className="absolute left-[35%] bottom-[18%] w-[180px] h-[180px] rounded-full bg-blue-200 opacity-80 blur-[30px]"
+          className="absolute left-[35%] bottom-[18%] w-[180px] h-[180px] rounded-full bg-blue-200 dark:bg-blue-600 opacity-80 blur-[30px]"
           animate={{
             scale: [1, 1.16, 1],
             opacity: [0.7, 0.9, 0.7],
@@ -144,17 +197,17 @@ const Hero = () => {
 
       {/* Parallax moving elements on hover */}
       <motion.div 
-        className="absolute top-10 left-10 w-32 h-32 bg-gradient-to-br from-indigo-400/20 to-indigo-600/20 rounded-full blur-xl"
+        className="absolute top-10 left-10 w-32 h-32 bg-gradient-to-br from-indigo-400/20 to-indigo-600/20 dark:bg-gradient-to-br dark:from-indigo-600/20 dark:to-indigo-400/20 rounded-full blur-xl"
         whileHover={{ x: 30, y: -20, scale: 1.2 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
       />
       <motion.div 
-        className="absolute top-40 right-20 w-24 h-24 bg-gradient-to-br from-indigo-400/20 to-indigo-600/20 rounded-full blur-xl"
+        className="absolute top-40 right-20 w-24 h-24 bg-gradient-to-br from-indigo-400/20 to-indigo-600/20 dark:bg-gradient-to-br dark:from-indigo-600/20 dark:to-indigo-400/20 rounded-full blur-xl"
         whileHover={{ x: -25, y: 15, scale: 1.1 }}
         transition={{ duration: 0.8, ease: "easeOut" }}
       />
       <motion.div 
-        className="absolute bottom-40 left-20 w-20 h-20 bg-gradient-to-br from-indigo-400/20 to-indigo-600/20 rounded-full blur-xl"
+        className="absolute bottom-40 left-20 w-20 h-20 bg-gradient-to-br from-indigo-400/20 to-indigo-600/20 dark:bg-gradient-to-br dark:from-indigo-600/20 dark:to-indigo-400/20 rounded-full blur-xl"
         whileHover={{ x: 20, y: -30, scale: 1.3 }}
         transition={{ duration: 0.7, ease: "easeOut" }}
       />
@@ -165,24 +218,6 @@ const Hero = () => {
       
       <div className="container mx-auto px-6 relative z-10">
         <div className="text-center max-w-5xl mx-auto">
-          {/* Loved by thousands badge */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-3 bg-background backdrop-blur-sm rounded-full px-2.5 py-1.5 mb-6 lg:mb-8 border border-border/50 shadow-md"
-          >
-            <div className="flex -space-x-2">
-              {users.map((user) => (
-                <Avatar key={user.name} className='size-7 border-2 border-background'>
-                  <AvatarImage src={user.avatar} />
-                  <AvatarFallback>{user.name[0]}</AvatarFallback>
-                </Avatar>
-              ))}
-            </div>
-            <span className="text-muted-foreground text-sm font-medium">Loved by <span className="hidden md:inline">thousands worldwide</span></span>
-          </motion.div>
-
           {/* Main headline */}          
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
@@ -195,7 +230,7 @@ const Hero = () => {
             </span>
             <WordRotate
               words={rotatingWords}
-              className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent w-[370px]"
+              className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent w-[365px]"
             />
           </motion.h1>
 
@@ -204,25 +239,49 @@ const Hero = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
-            className="text-base md:text-xl text-muted-foreground mb-6 md:mb-12 max-w-[600px] mx-auto leading-relaxed"
+            className="text-base md:text-xl text-muted-foreground mb-6 md:mb-10 max-w-[600px] mx-auto leading-relaxed"
           >
             Create amazing apps effortlessly with our powerful platform. 
             From idea to launch in just minutes.
           </motion.p>
 
-          {/* CTA Buttons */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.6 }}
-            className="flex flex-col gap-4 justify-center items-center mb-16"
+            transition={{ duration: 0.6 }}
+            className="inline-flex items-center gap-3 mb-10"
           >
-            <Button size="lg" className="cursor-pointer hover:[&_svg]:translate-x-1">
+            <Button size="lg" className="cursor-pointer hover:[&_svg]:translate-x-1 w-46">
               Get started for free
               <ArrowRight className="h-5 w-5 transition-transform" />
             </Button>
 
-            <div className="text-sm text-muted-foreground">7 day free trial. No credit card required.</div>
+            <Button size="lg" variant="outline" className="cursor-pointer hover:[&_svg]:-translate-y-1 w-46" asChild>
+              <Link href="#features"> 
+                <Gift className="h-5 w-5 transition-transform opacity-60" />
+                Explore Metronic
+              </Link>                
+            </Button>
+          </motion.div>
+
+          {/* Loved by thousands badge */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="flex flex-col items-center gap-2.5 mb-10"
+          >
+            <div className="flex gap-2.5">
+              <div className="flex -space-x-2 me-2.5">
+                <AnimatedTooltip items={people} />
+              </div>     
+              <div className="flex items-center gap-1">
+                {[...Array(5)].map((_, idx) => (
+                  <Star key={idx} className="h-5 w-5 transition-transform opacity-60 text-yellow-500" />
+                ))}
+              </div>
+            </div>   
+            <div className="text-center text-muted-foreground text-sm font-medium">Trusted by thousands of enterprises</div>
           </motion.div>
 
           {/* Hero Video Dialog */}

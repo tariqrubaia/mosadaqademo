@@ -52,7 +52,7 @@ const Contact = () => {
     {
       icon: Mail,
       title: 'Email',
-      content: 'hello@saasify.com',
+      content: 'hello@kt.com',
     },
     {
       icon: Phone,
@@ -84,7 +84,7 @@ const Contact = () => {
           </CustomTitle>
           
           <CustomSubtitle>
-            Have questions or ready to get started with SaaSify ?
+            Have questions or ready to get started with Metronic ?
             Send us a message and we&apos;ll respond as soon as possible.
           </CustomSubtitle>
         </motion.div>

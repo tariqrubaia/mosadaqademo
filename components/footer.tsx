@@ -43,7 +43,7 @@ const Footer = () => {
                     href={social.href}
                     whileHover={{ scale: 1.1 }}
                     whileTap={{ scale: 0.9 }}
-                    className="size-9 bg-border/50 text-muted-foreground rounded-md flex items-center justify-center hover:text-foreground transition-colors"
+                    className="size-9 border border-border/60 text-muted-foreground rounded-md flex items-center justify-center hover:text-foreground transition-colors"
                     aria-label={social.label}
                   >
                     <social.icon className="size-4" />
@@ -70,7 +70,7 @@ const Footer = () => {
                       <li key={index}>
                         <a
                           href="#"
-                          className="text-accent-foreground hover:text-purple-600 transition-colors hover:underline"
+                          className="text-accent-foreground hover:text-indigo-600 transition-colors hover:underline"
                         >
                           {item}
                         </a>
@@ -87,10 +87,10 @@ const Footer = () => {
 
         <div className="flex flex-col md:flex-row justify-between items-center">
           <p className="text-muted-foreground text-sm">
-            © 2025 SaaSify. All rights reserved.
+            © 2025 Metronic SaaS. All rights reserved.
           </p>
           <p className="text-muted-foreground text-sm mt-4 md:mt-0">
-            Product by <a href="https://keenthemes.com" target="_blank" rel="noopener noreferrer" className="text-foreground hover:text-purple-600 hover:underline">KeenThemes</a>
+            Product by <a href="https://keenthemes.com" target="_blank" rel="noopener noreferrer" className="text-foreground hover:text-indigo-600 hover:underline">KeenThemes</a>
           </p>
         </div>
       </div>

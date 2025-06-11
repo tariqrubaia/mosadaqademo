@@ -1,6 +1,6 @@
+/* eslint-disable @next/next/no-img-element */
 import { motion } from 'framer-motion';
 import Marquee from '@/components/ui/marquee';
-import Image from 'next/image';
 
 const TrustedBrands = () => {
   const techGiants = [
@@ -74,9 +74,9 @@ const TrustedBrands = () => {
             {techGiants.map((company, index) => (
               <div
                 key={`${company.name}-${index}`}
-                className="flex items-center gap-3 mx-8 whitespace-nowrap flex-shrink-0 opacity-60 grayscale hover:grayscale-0 transition-all duration-300"
+                className="flex items-center gap-3 mx-8 whitespace-nowrap flex-shrink-0 opacity-60 dark:opacity-100 transition-all duration-300"
               >
-                <img src={company.logo} alt={company.name} className="max-h-10"/>
+                <img src={company.logo} alt={company.name} className="max-h-10 dark:grayscale-1"/>
               </div>
             ))}
           </Marquee>

@@ -3,9 +3,10 @@ import { useState, useEffect } from 'react';
 import { CustomBadge } from '@/components/custom/badge';
 import { CustomTitle } from '@/components/custom/title';
 import { CustomSubtitle } from '@/components/custom/subtitle';
-import { RainbowButton } from '@/components/magicui/rainbow-button';
+import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
+import { Cable, ChartNoAxesCombined, Cog, CloudUpload } from 'lucide-react';
 
 const HowItWorks = () => {
   const [activeStep, setActiveStep] = useState(0);
@@ -16,30 +17,34 @@ const HowItWorks = () => {
     {
       id: 1,
       title: "Connect Your Data",
-      description: "Seamlessly integrate your existing tools and data sources with our powerful platform in just a few clicks.",
-      image: "/screens/4.png"
+      description: "Seamlessly integrate your existing tools and data sources.",
+      image: "/screens/4.png",
+      icon: Cable
     },
     {
       id: 2,
       title: "AI-Powered Analysis",
-      description: "Our advanced AI algorithms analyze your data patterns and provide intelligent insights automatically.",
-      image: "/screens/5.png"
-    },
-    {
-      id: 3,
-      title: "Configure & Customize",
-      description: "Tailor your solution to your specific needs with our intuitive configuration interface.",
-      image: "/screens/3.png"
+      description: "Our advanced AI algorithms analyze your data patterns.",
+      image: "/screens/5.png",
+      icon: ChartNoAxesCombined
     },
     {
       id: 4,
+      title: "Configure & Optimize",
+      description: "Launch your optimized solution and watch it scale automatically.",
+      image: "/screens/3.png",
+      icon: Cog
+    },
+    {
+      id: 5,
       title: "Deploy & Scale",
-      description: "Launch your optimized solution and watch it scale automatically as your business grows.",
-      image: "/screens/6.png"
+      description: "Launch your optimized solution and watch it scale automatically.",
+      image: "/screens/4.png",
+      icon: CloudUpload
     },
   ];
 
-  const stepDuration = 4000; // 8 seconds per step
+  const stepDuration = 5000; // 8 seconds per step
 
   // Auto-advance steps with progress animation
   useEffect(() => {
@@ -101,70 +106,67 @@ const HowItWorks = () => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
-          className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          className="flex flex-col gap-12 max-w-6xl mx-auto">
           {/* Left Side - Step Navigation */}
-          <div className="space-y-4">
+          <div className="flex gap-8 items-center justify-between">
             {steps.map((step, index) => (
               <div
                 key={step.id}
                 className={cn(
-                  'rounded-lg cursor-pointer transition-all duration-300 border overflow-hidden',
-                  index === activeStep && 'bg-background border-border/50 shadow-sm shadow-black/5',
-                  index !== activeStep && 'hover:bg-background border-transparent hover:border-border/50 hover:shadow-sm hover:shadow-black/5'
+                  'flex flex-col items-center cursor-pointer transition-all duration-300 overflow-hidden'
                 )}
                 onClick={() => handleStepClick(index)}
               >
-                <h3 className={cn(
-                  'p-5 pb-3 text-xl font-bold mb-0 transition-colors duration-300',
-                  index === activeStep ? 'text-foreground' : 'text-secondary-foreground/70'
-                )}>
+                <div className="size-12 bg-indigo-100/40 dark:bg-indigo-950/60 rounded-full flex items-center justify-center">
+                  <step.icon className="size-5 text-indigo-500" />
+                </div>
+
+                <h3 className={cn('p-5 pb-3 text-xl font-bold mb-0 transition-colors duration-300 text-foreground')}>
                   {step.title}
                 </h3>
                 
-                <AnimatePresence>
-                  {index === activeStep && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3, ease: "easeInOut" }}
-                      className="overflow-hidden"
-                    >
-                      <p className="text-muted-foreground px-5 leading-relaxed">
-                        {step.description}
-                      </p>
-                      
-                      {/* Progress Bar - moved to bottom */}
-                      <div className="mt-4">
-                        <div className="w-full rounded-full h-[4px]">
-                          <motion.div
-                            className="h-[4px] bg-gradient-to-r from-blue-500 to-purple-500 rounded-full"
-                            style={{ width: `${progress}%` }}
-                            transition={{ duration: 0.05, ease: "linear" }}
-                          />
-                        </div>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                <div className="w-full h-0.5"> 
+                  <AnimatePresence>
+                    {index === activeStep ? (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.3, ease: "easeInOut" }}
+                        className="h-0.5 w-full overflow-hidden"
+                      >
+                        {/* Progress Bar - moved to bottom */}
+                        <motion.div
+                          className="h-0.5 bg-gradient-to-r from-indigo-500 to-purple-400"
+                          style={{ width: `${progress}%` }}
+                          transition={{ duration: 0.05, ease: "linear" }}
+                        />
+                      </motion.div>
+                    ) : (
+                      <div className="w-full h-0.5 bg-border/60"></div>
+                    )}
+                  </AnimatePresence> 
+                </div>
               </div>
             ))}
           </div>
 
           {/* Right Side - Fading Images */}
-          <div className="relative h-56 md:h-72 lg:h-96 rounded-xl overflow-hidden border border-border p-2 bg-background">
+          <div className="relative w-full rounded-xl overflow-hidden border border-border shadow-xs shadow-black/5 bg-background">
+            <div className="max-h-[50vh] overflow-hidden">
             <AnimatePresence mode="wait">
               <motion.img
                 key={activeStep}
                 src={steps[activeStep].image}
                 alt={`${steps[activeStep].title} visualization`}
-                className="w-full h-full object-cover border border-border rounded-md"
+                className="w-full h-full object-cover"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.5, ease: "easeInOut" }}
               />
             </AnimatePresence>
+            </div>
           </div>
         </motion.div>
 
@@ -173,9 +175,9 @@ const HowItWorks = () => {
           <p className="text-muted-foreground mb-4">
             Ready to get started? It takes less than 5 minutes.
           </p>
-          <RainbowButton size="lg" asChild>
+          <Button size="lg" asChild>
             <Link href="#cta">Start Your Journey</Link>
-          </RainbowButton>
+          </Button>
         </div>
       </div>
     </section>
