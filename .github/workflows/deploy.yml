@@ -1,0 +1,80 @@
+name: Build and Deploy Next.js
+
+on:
+  push:
+    branches: [ nonexistent-branch ]
+  workflow_dispatch:
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '18'
+        cache: 'npm'
+
+    - name: Install dependencies
+      run: npm ci
+
+    - name: Build Next.js project
+      run: npm run build
+
+    - name: Create deployment archive
+      run: |
+        # Create a tar archive of the .next directory and other necessary files
+        tar -czf deployment.tar.gz .next package.json package-lock.json public next.config.ts
+
+    - name: Deploy via SSH
+      uses: appleboy/ssh-action@v1.0.3
+      with:
+        host: ${{ secrets.SSH_PROD_HOST }}
+        username: ${{ secrets.SSH_PROD_USER }}
+        password: ${{ secrets.SSH_PROD_PSW }}
+        port: 22
+        script: |
+          # Create target directory if it doesn't exist
+          mkdir -p /var/www/keenthemes.com/public/metronic/landing/saas
+
+          # Clean up old deployment files
+          rm -rf /var/www/keenthemes.com/public/metronic/landing/saas/.next
+          rm -f /var/www/keenthemes.com/public/metronic/landing/saas/deployment.tar.gz
+
+    - name: Upload files via SCP
+      uses: appleboy/scp-action@v0.1.7
+      with:
+        host: ${{ secrets.SSH_PROD_HOST }}
+        username: ${{ secrets.SSH_PROD_USER }}
+        password: ${{ secrets.SSH_PROD_PSW }}
+        port: 22
+        source: "deployment.tar.gz"
+        target: "/var/www/keenthemes.com/public/metronic/landing/saas/"
+
+    - name: Extract and setup files on server
+      uses: appleboy/ssh-action@v1.0.3
+      with:
+        host: ${{ secrets.SSH_PROD_HOST }}
+        username: ${{ secrets.SSH_PROD_USER }}
+        password: ${{ secrets.SSH_PROD_PSW }}
+        port: 22
+        script: |
+          cd /var/www/keenthemes.com/public/metronic/landing/saas
+
+          # Extract the deployment archive
+          tar -xzf deployment.tar.gz
+
+          # Clean up the archive
+          rm deployment.tar.gz
+
+          # Set proper permissions
+          chmod -R 755 .next
+          chmod -R 755 public
+
+          echo "Deployment completed successfully!"
+          echo "Files deployed to: /var/www/keenthemes.com/public/metronic/landing/saas"
+          ls -la
