@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from 'framer-motion';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { CustomBadge } from '@/components/custom/badge';
 import { CustomTitle } from '@/components/custom/title';
 import { CustomSubtitle } from '@/components/custom/subtitle';
@@ -12,6 +12,7 @@ const HowItWorks = () => {
   const [activeStep, setActiveStep] = useState(0);
   const [progress, setProgress] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const manuallyTriggered = useRef(false);
 
   const steps = [
     {
@@ -44,38 +45,39 @@ const HowItWorks = () => {
     },
   ];
 
-  const stepDuration = 5000; // 8 seconds per step
-
+  const stepDuration = 5000; // 8 secon
+  
   // Auto-advance steps with progress animation
   useEffect(() => {
     if (isPaused) return;
-    
+  
     setProgress(0);
-    
+  
     const progressInterval = setInterval(() => {
       setProgress((prev) => {
-        if (prev >= 100) {
-          return 100;
-        }
-        return prev + (100 / (stepDuration / 50)); // Update every 50ms for smoother animation
+        if (prev >= 100) return 100;
+        return prev + (100 / (stepDuration / 50));
       });
     }, 50);
-
+  
     const stepTimeout = setTimeout(() => {
-      setActiveStep((prev) => (prev + 1) % steps.length);
+      setActiveStep((prevStep) => {
+        const next = (prevStep + 1) % steps.length;
+        manuallyTriggered.current = false; // reset the manual flag here
+        return next;
+      });
     }, stepDuration);
-
+  
     return () => {
       clearInterval(progressInterval);
       clearTimeout(stepTimeout);
     };
-  }, [activeStep, steps.length, isPaused]);
+  }, [activeStep, isPaused, steps.length]);
 
   const handleStepClick = (index: number) => {
     setActiveStep(index);
-    setIsPaused(true);
-    // Resume auto-rotation after 10 seconds of user interaction
-    setTimeout(() => setIsPaused(false), 10000);
+    manuallyTriggered.current = true; // Flag as manual
+    setTimeout(() => setIsPaused(false), 4000); // Resume auto
   };
 
   return (
@@ -121,13 +123,13 @@ const HowItWorks = () => {
                   <step.icon className="size-5 text-indigo-500" />
                 </div>
 
-                <h3 className={cn('p-5 pb-3 text-xl font-bold mb-0 transition-colors duration-300 text-foreground')}>
+                <h3 className={cn('p-5 pb-3 text-xl font-semibold mb-0 transition-colors duration-300', index === activeStep ? 'text-foreground' : 'text-muted-foreground')}>
                   {step.title}
                 </h3>
                 
-                <div className="w-full h-0.5"> 
+                <div className="w-full h-0.5 bg-border/60"> 
                   <AnimatePresence>
-                    {index === activeStep ? (
+                    {index === activeStep && (
                       <motion.div
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: "auto", opacity: 1 }}
@@ -142,8 +144,6 @@ const HowItWorks = () => {
                           transition={{ duration: 0.05, ease: "linear" }}
                         />
                       </motion.div>
-                    ) : (
-                      <div className="w-full h-0.5 bg-border/60"></div>
                     )}
                   </AnimatePresence> 
                 </div>

@@ -10,13 +10,16 @@ import { Sun, Moon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const Header = () => {
-  const navItems = ['Home', 'Features', 'Pricing', 'FAQ', 'Contact'];
-
+  const [language, setLanguage] = useState('العربية');
   const { resolvedTheme, setTheme } = useTheme();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
   const [mounted, setMounted] = useState(false);
+
+  const navItems = language === 'العربية' 
+  ? ['Home', 'Features', 'Pricing', 'FAQ', 'Contact', 'العربية'] 
+  : ['الرئيسية', 'الميزات', 'التسعير', 'الأسئلة الشائعة', 'اتصل بنا', 'English'];
 
   useEffect(() => {
     setMounted(true);
@@ -55,12 +58,23 @@ const Header = () => {
   
   const handleNavClick = (item: string) => {
     setIsOpen(false);
-    if (item === 'Home') {
+    if (item === 'Home' || item === 'الرئيسية') {
       // Scroll to top of page for Home link
       window.scrollTo({ 
         top: 0, 
         behavior: 'smooth' 
       });
+    } else if (item === 'العربية' || item === 'English') {
+      // Toggle between RTL and LTR
+      if (document.documentElement.dir === 'rtl') {
+        document.documentElement.dir = 'ltr';
+        document.body.classList.remove('rtl');
+        setLanguage('العربية');
+      } else {
+        document.documentElement.dir = 'rtl';
+        document.body.classList.add('rtl');
+        setLanguage('English');
+      }
     } else {
       const targetId = item.toLowerCase().replace(' ', '-');
       const element = document.getElementById(targetId);
@@ -124,7 +138,7 @@ const Header = () => {
             ))}
             
             <Button variant="default">
-              Get Started
+              {language === 'العربية' ? 'Sign in' : 'تسجيل الدخول'}
             </Button>
           </nav>
 
@@ -154,7 +168,7 @@ const Header = () => {
                   ))}
                   <div className="pt-4">
                     <RainbowButton className="w-full" onClick={() => setIsOpen(false)}>
-                      Get Started
+                      sign in
                     </RainbowButton>
                   </div>
                 </nav>
